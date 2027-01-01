@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Group on SplitU</title>
+  <link rel="icon" type="image/png" href="../splitu_logo_120.png" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(22, 27, 42, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
+      --primary: #2563eb;
+      --accent: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 15%, rgba(37,99,235,0.22), transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(16,185,129,0.16), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .code-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .code-label {
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .code-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: #fff;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .steps {
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+    .toast {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="../splitu_logo_120.png" alt="SplitU" />
+    <h1>You're invited to SplitU</h1>
+    <p class="sub">Split bills &amp; group expenses cleanly with zero math headaches.</p>
+
+    <div class="code-box" id="codeBox" style="display:none;">
+      <div class="code-label">Group Invite Code</div>
+      <div class="code-value" id="inviteCode">------</div>
+    </div>
+
+    <button class="btn btn-primary" id="copyBtn" style="display:none;">Copy Invite Code</button>
+    <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=com.splitu.app.splitu">
+      Install / Open SplitU on Google Play
+    </a>
+
+    <div class="steps">
+      <strong>How to join:</strong><br />
+      1. Install &amp; open <strong>SplitU</strong> from Google Play.<br />
+      2. Tap <strong>Join with Code</strong> and enter <strong id="stepCode">your 6-char code</strong>.
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawCode = (params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+    if (rawCode) {
+      document.getElementById('codeBox').style.display = 'block';
+      document.getElementById('copyBtn').style.display = 'block';
+      document.getElementById('inviteCode').textContent = rawCode;
+      document.getElementById('stepCode').textContent = rawCode;
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(rawCode);
+          document.getElementById('toast').textContent = 'Invite code copied!';
+        } catch {
+          document.getElementById('toast').textContent = 'Copy code: ' + rawCode;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
